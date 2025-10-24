@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { twoSum } from '../../utils/twoSum';
+import { twoSum } from '../utils/twoSum';
 
 export default function TwoSumWidget() {
   const [numbers, setNumbers] = useState('');

@@ -26,12 +26,12 @@ export default function Dashboard() {
             <h1 className="text-xl md:text-2xl font-bold text-gray-900 mb-6 md:mb-8">Dashboard</h1>
             
             {/* Main Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-4 lg:gap-6 mb-4 md:mb-6 lg:mb-8">
               {/* Revenue Card */}
-              <div className="bg-white rounded-lg shadow-sm border p-4 md:p-6">
+              <div className="bg-white rounded-lg shadow-sm border p-3 md:p-4 lg:p-6 hover:shadow-md transition-shadow duration-200">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-semibold text-gray-900">Revenue</h2>
-                  <button className="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                  <button className="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200">
                     View Report
                   </button>
                 </div>
@@ -51,10 +51,10 @@ export default function Dashboard() {
               </div>
 
               {/* Order Time Card */}
-              <div className="bg-white rounded-lg shadow-sm border p-4 md:p-6">
+              <div className="bg-white rounded-lg shadow-sm border p-3 md:p-4 lg:p-6 hover:shadow-md transition-shadow duration-200">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-semibold text-gray-900">Order Time</h2>
-                  <button className="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                  <button className="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200">
                     View Report
                   </button>
                 </div>
@@ -80,9 +80,9 @@ export default function Dashboard() {
             </div>
 
             {/* Bottom Row */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 lg:gap-6">
               {/* Your Rating Card */}
-              <div className="bg-white rounded-lg shadow-sm border p-4 md:p-6">
+              <div className="bg-white rounded-lg shadow-sm border p-3 md:p-4 lg:p-6 hover:shadow-md transition-shadow duration-200">
                 <h2 className="text-lg font-semibold text-gray-900 mb-2">Your Rating</h2>
                 <p className="text-sm text-gray-600 mb-6">Customer feedback and ratings for our services</p>
                 
@@ -104,7 +104,7 @@ export default function Dashboard() {
               </div>
 
               {/* Most Ordered Food Card */}
-              <div className="bg-white rounded-lg shadow-sm border p-4 md:p-6">
+              <div className="bg-white rounded-lg shadow-sm border p-3 md:p-4 lg:p-6 hover:shadow-md transition-shadow duration-200">
                 <h2 className="text-lg font-semibold text-gray-900 mb-2">Most Ordered Food</h2>
                 <p className="text-sm text-gray-600 mb-6">Top selling dishes from our menu</p>
                 
@@ -122,10 +122,10 @@ export default function Dashboard() {
               </div>
 
               {/* Order Card */}
-              <div className="bg-white rounded-lg shadow-sm border p-4 md:p-6">
+              <div className="bg-white rounded-lg shadow-sm border p-3 md:p-4 lg:p-6 hover:shadow-md transition-shadow duration-200">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-semibold text-gray-900">Order</h2>
-                  <button className="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                  <button className="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200">
                     View Report
                   </button>
                 </div>

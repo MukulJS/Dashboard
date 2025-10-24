@@ -38,26 +38,6 @@ dashboard_task_v2/
 └── package.json
 ```
 
-## 🛠️ Installation & Setup
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd dashboard_task_v2
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-4. **Open your browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
 
 ## 🧪 Testing
 
@@ -142,7 +122,7 @@ npm start
 
 **Total Time Taken**: Approximately 60 minutes
 
-**Completed**: December 2024
+**Completed**: October 2025
 
 **Repository**: Ready for deployment
 
@@ -178,6 +158,4 @@ npm start
 - Production-ready code with proper error handling
 - Custom SVG chart components
 
----
-
-**Built with ❤️ using Next.js, React, and Tailwind CSS for GOODFOOD**
+-------------

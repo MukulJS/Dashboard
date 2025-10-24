@@ -32,27 +32,27 @@ export const ratingData = [
 export const mostOrderedFood = [
   { 
     id: 1, 
-    name: 'Fresh Salad Bowl', 
-    price: 'IDR 45.000',
-    image: '🥗'
+    name: 'Chicken Biryani', 
+    price: '₹180',
+    image: '🍛'
   },
   { 
     id: 2, 
-    name: 'Chicken Noodles', 
-    price: 'IDR 75.000',
-    image: '🍜'
+    name: 'Paneer Butter Masala', 
+    price: '₹220',
+    image: '🍲'
   },
   { 
     id: 3, 
-    name: 'Smoothie Fruits', 
-    price: 'IDR 45.000',
-    image: '🥤'
+    name: 'Chicken Tikka', 
+    price: '₹160',
+    image: '🍗'
   },
   { 
     id: 4, 
-    name: 'Hot Chicken Wings', 
-    price: 'IDR 45.000',
-    image: '🍗'
+    name: 'Dal Makhani', 
+    price: '₹140',
+    image: '🥘'
   }
 ];
 

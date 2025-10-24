@@ -3,22 +3,14 @@
 import { useState } from 'react';
 import Header from '../../components/Header';
 import Sidebar from '../../components/Sidebar';
-import Card from '../../components/Card';
-import { cards, communityMembers, recentActivities } from '../../data/mock';
+import BarChart from '../../components/BarChart';
+import DonutChart from '../../components/DonutChart';
+import CircularProgress from '../../components/CircularProgress';
+import LineChart from '../../components/LineChart';
+import { revenueData, orderTimeData, ratingData, mostOrderedFood, orderData } from '../../data/mock';
 
 export default function Dashboard() {
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-
-  const filteredCards = cards.filter(card => 
-    card.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    card.description.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  const filteredMembers = communityMembers.filter(member =>
-    member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    member.role.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -29,128 +21,126 @@ export default function Dashboard() {
         
         <main className="flex-1 p-6">
           <div className="max-w-7xl mx-auto">
-            {/* Stats Overview */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-              <div className="bg-white p-6 rounded-lg shadow-sm border">
-                <div className="flex items-center">
-                  <div className="p-2 bg-blue-100 rounded-lg">
-                    <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
-                  </div>
-                  <div className="ml-4">
-                    <p className="text-sm font-medium text-gray-600">Total Members</p>
-                    <p className="text-2xl font-semibold text-gray-900">{communityMembers.length}</p>
-                  </div>
+            {/* Dashboard Title */}
+            <h1 className="text-2xl font-bold text-gray-900 mb-8">Dashboard</h1>
+            
+            {/* Main Cards Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+              {/* Revenue Card */}
+              <div className="bg-white rounded-lg shadow-sm border p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-lg font-semibold text-gray-900">Revenue</h2>
+                  <button className="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                    View Report
+                  </button>
                 </div>
+                
+                <div className="mb-4">
+                  <div className="text-2xl font-bold text-gray-900 mb-1">IDR 7.852.000</div>
+                  <div className="text-sm text-green-600 flex items-center">
+                    <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 11l5-5m0 0l5 5m-5-5v12" />
+                    </svg>
+                    2.1% vs last week
+                  </div>
+                  <div className="text-xs text-gray-500 mt-1">Sales from 1-12 Dec, 2020</div>
+                </div>
+                
+                <BarChart data={revenueData} />
               </div>
 
-              <div className="bg-white p-6 rounded-lg shadow-sm border">
-                <div className="flex items-center">
-                  <div className="p-2 bg-green-100 rounded-lg">
-                    <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <div className="ml-4">
-                    <p className="text-sm font-medium text-gray-600">Active Projects</p>
-                    <p className="text-2xl font-semibold text-gray-900">12</p>
-                  </div>
+              {/* Order Time Card */}
+              <div className="bg-white rounded-lg shadow-sm border p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-lg font-semibold text-gray-900">Order Time</h2>
+                  <button className="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                    View Report
+                  </button>
                 </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-sm border">
-                <div className="flex items-center">
-                  <div className="p-2 bg-yellow-100 rounded-lg">
-                    <svg className="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <div className="ml-4">
-                    <p className="text-sm font-medium text-gray-600">Pending Tasks</p>
-                    <p className="text-2xl font-semibold text-gray-900">8</p>
-                  </div>
+                
+                <div className="text-xs text-gray-500 mb-4">From 1-6 Dec, 2020</div>
+                
+                <div className="flex items-center justify-center mb-4">
+                  <DonutChart data={orderTimeData} />
                 </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-sm border">
-                <div className="flex items-center">
-                  <div className="p-2 bg-purple-100 rounded-lg">
-                    <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                    </svg>
-                  </div>
-                  <div className="ml-4">
-                    <p className="text-sm font-medium text-gray-600">Growth Rate</p>
-                    <p className="text-2xl font-semibold text-gray-900">+15%</p>
-                  </div>
+                
+                <div className="space-y-2">
+                  {orderTimeData.map((item, index) => (
+                    <div key={index} className="flex items-center justify-between text-sm">
+                      <div className="flex items-center">
+                        <div className={`w-3 h-3 rounded-full mr-2 ${item.color}`}></div>
+                        <span className="text-gray-700">{item.period}</span>
+                      </div>
+                      <span className="text-gray-900 font-medium">{item.percentage}%</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* Filter Dropdown */}
-            <div className="mb-6">
-              <select 
-                value={selectedCategory} 
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              >
-                <option value="all">All Categories</option>
-                <option value="announcements">Announcements</option>
-                <option value="projects">Projects</option>
-                <option value="events">Events</option>
-              </select>
-            </div>
-
-            {/* Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-              {filteredCards.map((card) => (
-                <Card 
-                  key={card.id} 
-                  title={card.title} 
-                  description={card.description}
-                  category={card.category}
-                  date={card.date}
-                  author={card.author}
-                />
-              ))}
-            </div>
-
-            {/* Community Members */}
-            <div className="bg-white rounded-lg shadow-sm border p-6 mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Community Members</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filteredMembers.map((member) => (
-                  <div key={member.id} className="flex items-center p-3 border rounded-lg hover:bg-gray-50">
-                    <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold">
-                      {member.name.charAt(0)}
+            {/* Bottom Row */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Your Rating Card */}
+              <div className="bg-white rounded-lg shadow-sm border p-6">
+                <h2 className="text-lg font-semibold text-gray-900 mb-2">Your Rating</h2>
+                <p className="text-sm text-gray-600 mb-6">Lorem ipsum dolor sit amet, consectetur</p>
+                
+                <div className="space-y-6">
+                  {ratingData.map((item, index) => (
+                    <div key={index} className="flex items-center space-x-4">
+                      <CircularProgress 
+                        percentage={item.percentage} 
+                        color={item.color}
+                        size={50}
+                      />
+                      <div>
+                        <div className="text-sm font-medium text-gray-900">{item.category}</div>
+                        <div className="text-xs text-gray-500">{item.percentage}% rating</div>
+                      </div>
                     </div>
-                    <div className="ml-3">
-                      <p className="font-medium text-gray-900">{member.name}</p>
-                      <p className="text-sm text-gray-600">{member.role}</p>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
 
-            {/* Recent Activities */}
-            <div className="bg-white rounded-lg shadow-sm border p-6">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Recent Activities</h2>
-              <div className="space-y-4">
-                {recentActivities.map((activity) => (
-                  <div key={activity.id} className="flex items-center p-3 border rounded-lg">
-                    <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
-                      <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
+              {/* Most Ordered Food Card */}
+              <div className="bg-white rounded-lg shadow-sm border p-6">
+                <h2 className="text-lg font-semibold text-gray-900 mb-2">Most Ordered Food</h2>
+                <p className="text-sm text-gray-600 mb-6">Adipiscing elit, sed do eiusmod tempor</p>
+                
+                <div className="space-y-4">
+                  {mostOrderedFood.map((item) => (
+                    <div key={item.id} className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                      <div className="text-2xl">{item.image}</div>
+                      <div className="flex-1">
+                        <div className="text-sm font-medium text-gray-900">{item.name}</div>
+                        <div className="text-xs text-gray-500">{item.price}</div>
+                      </div>
                     </div>
-                    <div className="ml-3 flex-1">
-                      <p className="text-sm text-gray-900">{activity.description}</p>
-                      <p className="text-xs text-gray-500">{activity.timestamp}</p>
-                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Order Card */}
+              <div className="bg-white rounded-lg shadow-sm border p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-lg font-semibold text-gray-900">Order</h2>
+                  <button className="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                    View Report
+                  </button>
+                </div>
+                
+                <div className="mb-4">
+                  <div className="text-2xl font-bold text-gray-900 mb-1">2.568</div>
+                  <div className="text-sm text-red-600 flex items-center">
+                    <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 13l-5 5m0 0l-5-5m5 5V6" />
+                    </svg>
+                    2.1% vs last week
                   </div>
-                ))}
+                  <div className="text-xs text-gray-500 mt-1">Sales from 1-6 Dec, 2020</div>
+                </div>
+                
+                <LineChart data={orderData} />
               </div>
             </div>
           </div>

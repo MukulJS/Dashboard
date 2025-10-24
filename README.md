@@ -1,14 +1,15 @@
-# Community Dashboard
+# GOODFOOD Dashboard
 
-A responsive community dashboard built with Next.js and React, featuring a modern UI with interactive components and comprehensive testing.
+A responsive food delivery dashboard built with Next.js and React, featuring a modern UI with interactive charts, metrics, and comprehensive testing.
 
 ## 🚀 Features
 
 - **Responsive Design**: Fully responsive layout that adapts from desktop to tablet to mobile
-- **Interactive Components**: Search functionality, filterable content, and dynamic sidebar
-- **Modern UI**: Clean, professional design with Tailwind CSS
-- **Component Architecture**: Reusable React components (Header, Sidebar, Card)
-- **Data Management**: Mock data with client-side filtering
+- **Interactive Charts**: Bar charts, donut charts, circular progress, and line charts
+- **Food Delivery Metrics**: Revenue tracking, order analytics, rating system, and popular items
+- **Modern UI**: Clean, professional design with Tailwind CSS matching GOODFOOD branding
+- **Component Architecture**: Reusable React components with chart visualizations
+- **Data Management**: Mock data for food delivery metrics and analytics
 - **Testing**: Comprehensive test suite for the twoSum algorithm
 
 ## 📋 Project Structure
@@ -22,11 +23,14 @@ dashboard_task_v2/
 │   ├── page.tsx              # Home page (redirects to dashboard)
 │   └── globals.css          # Global styles
 ├── components/
-│   ├── Header.js            # Dashboard header with search
-│   ├── Sidebar.js           # Responsive sidebar navigation
-│   └── Card.js              # Reusable card component
+│   ├── Header.js            # GOODFOOD header with search and notifications
+│   ├── Sidebar.js           # Responsive sidebar with MENU and OTHERS sections
+│   ├── BarChart.js          # Revenue bar chart component
+│   ├── DonutChart.js        # Order time donut chart component
+│   ├── CircularProgress.js  # Rating circular progress component
+│   └── LineChart.js         # Order line chart component
 ├── data/
-│   └── mock.js              # Mock data for cards, members, activities
+│   └── mock.js              # Mock data for food delivery metrics
 ├── utils/
 │   └── twoSum.js            # Two Sum algorithm implementation
 ├── __tests__/
@@ -71,19 +75,22 @@ The test suite includes:
 ## 🎨 Components Overview
 
 ### Header Component
-- Search functionality with real-time filtering
-- User profile section
-- Responsive design with mobile-optimized search
+- GOODFOOD branding with purple logo
+- Centralized search functionality
+- User profile with "Delicious Burger" branding
+- Notification bell with red indicator
 
 ### Sidebar Component
-- Collapsible navigation menu
+- MENU section: Dashboard, Food Order, Manage Menu, Customer Review
+- OTHERS section: Settings, Payment, Accounts, Help
 - Mobile-friendly with overlay and smooth transitions
-- Active state indicators
+- Active state indicators with purple theme
 
-### Card Component
-- Category-based styling
-- Author information and timestamps
-- Interactive buttons and hover effects
+### Chart Components
+- **BarChart**: Revenue visualization with dual data series
+- **DonutChart**: Order time distribution with interactive segments
+- **CircularProgress**: Rating system with multiple categories
+- **LineChart**: Order trends with dual-line comparison
 
 ## 📱 Responsive Design
 
@@ -94,10 +101,11 @@ The dashboard is fully responsive with breakpoints:
 
 ## 🔍 Interactive Features
 
-1. **Search Bar**: Real-time filtering of cards and community members
-2. **Category Filter**: Dropdown to filter content by category
+1. **Search Bar**: Centralized search functionality in header
+2. **Chart Visualizations**: Interactive bar charts, donut charts, and line graphs
 3. **Mobile Menu**: Collapsible sidebar for mobile devices
-4. **Hover Effects**: Interactive elements with smooth transitions
+4. **View Report Buttons**: Interactive buttons for detailed analytics
+5. **Hover Effects**: Smooth transitions and interactive elements
 
 ## 🧮 Two Sum Algorithm
 
@@ -114,10 +122,12 @@ twoSum([2, 7, 11, 15], 9) // Returns [0, 1]
 
 ## 📊 Mock Data
 
-The dashboard includes realistic mock data:
-- **6 Community Cards**: Announcements, projects, and events
-- **9 Community Members**: Various roles and online status
-- **6 Recent Activities**: Timeline of community actions
+The dashboard includes realistic food delivery data:
+- **Revenue Data**: 12 days of sales data with dual comparison
+- **Order Time Data**: Morning, afternoon, and evening distribution
+- **Rating Data**: Hygiene, packaging, and food taste ratings
+- **Most Ordered Food**: Popular menu items with prices
+- **Order Data**: 6 days of order trends with comparison lines
 
 ## 🚀 Deployment
 
@@ -130,7 +140,7 @@ npm start
 
 ## ⏱️ Development Time
 
-**Total Time Taken**: Approximately 45 minutes
+**Total Time Taken**: Approximately 60 minutes
 
 **Completed**: December 2024
 
@@ -138,14 +148,14 @@ npm start
 
 **Breakdown:**
 - Project setup and structure: 5 minutes
-- Component development: 20 minutes
+- Component development: 25 minutes
+- Chart visualizations: 20 minutes
 - Responsive design implementation: 10 minutes
-- Testing and refinement: 10 minutes
 
 ## 🎯 Key Achievements
 
-✅ **Pixel-accurate responsive design**  
-✅ **Interactive search and filtering**  
+✅ **Pixel-accurate GOODFOOD dashboard design**  
+✅ **Interactive chart visualizations**  
 ✅ **Comprehensive component architecture**  
 ✅ **Robust testing with 15 test cases**  
 ✅ **Clean, maintainable code structure**  
@@ -166,7 +176,8 @@ npm start
 - Tested with Jest
 - Fully responsive and accessible
 - Production-ready code with proper error handling
+- Custom SVG chart components
 
 ---
 
-**Built with ❤️ using Next.js, React, and Tailwind CSS**
+**Built with ❤️ using Next.js, React, and Tailwind CSS for GOODFOOD**

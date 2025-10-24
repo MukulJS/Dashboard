@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Community Dashboard",
-  description: "A responsive community dashboard built with Next.js and React",
+  title: "GOODFOOD Dashboard",
+  description: "A responsive food delivery dashboard built with Next.js and React",
 };
 
 export default function RootLayout({

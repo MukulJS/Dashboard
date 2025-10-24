@@ -20,7 +20,7 @@ export default function Dashboard() {
       <div className="flex">
         <Sidebar />
         
-        <main className="flex-1 p-4 md:p-6">
+        <main className="flex-1 p-4 md:p-6 mt-16 md:mt-0">
           <div className="max-w-7xl mx-auto">
             {/* Dashboard Title */}
             <h1 className="text-xl md:text-2xl font-bold text-gray-900 mb-6 md:mb-8">Dashboard</h1>

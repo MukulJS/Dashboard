@@ -1,6 +1,6 @@
 export default function Header({ onSearch, searchTerm }) {
   return (
-    <header className="bg-gray-50 border-b border-gray-200">
+    <header className="bg-gray-50 border-b border-gray-200 fixed top-0 left-0 right-0 z-40 md:relative">
       <div className="px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
@@ -43,8 +43,8 @@ export default function Header({ onSearch, searchTerm }) {
             {/* Notification Bell */}
             <button className="relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-5 5v-5z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.73 21a2 2 0 0 1-3.46 0" />
               </svg>
               <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
             </button>
